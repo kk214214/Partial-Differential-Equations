@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Partial Differential Equations: The Language of Change</title>
+<meta name="claude:search" content="An interactive lesson on partial differential equations (PDEs). Readers move through screens on history, motivational stories and quotes, introduction, definition and classification, with live heat, wave and Laplace animations, a discriminant explorer and a short quiz.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Source+Sans+3:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f6fb;--card:#fff;--ink:#14213d;--mut:#4d5b78;--line:#cfd8ea;--cold:#2456c7;--hot:#c43d2f;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1830;--card:#182444;--ink:#eef2fb;--mut:#b3bfda;--line:#31416b;--cold:#80a9ff;--hot:#ff8a75;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0f1830;--card:#182444;--ink:#eef2fb;--mut:#b3bfda;--line:#31416b;--cold:#80a9ff;--hot:#ff8a75;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 "Source Sans 3",system-ui,sans-serif}
+main,nav,header{max-width:760px;margin:auto;padding:12px 18px}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.2;margin:.8em 0 .4em}h1{font-size:clamp(2rem,7vw,3.2rem)}
+header{display:flex;gap:6px;overflow-x:auto}
+button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:6px 12px;cursor:pointer;white-space:nowrap}
+button[aria-current=true]{background:var(--ink);color:var(--bg)}
+section{display:none}section.on{display:block}
+canvas{width:100%;display:block;border:1px solid var(--line);border-radius:6px;background:var(--card);touch-action:manipulation}
+.eq{font:600 1.25rem Fraunces,Georgia,serif;text-align:center;background:var(--card);border-left:5px solid var(--hot);padding:12px;overflow-x:auto}
+blockquote{margin:14px 0;font:600 1.2rem/1.5 Fraunces,Georgia,serif;color:var(--cold)}cite{display:block;font:400 1rem "Source Sans 3",sans-serif;color:var(--mut)}
+.time{border-left:3px solid var(--cold);padding-left:18px}.time p{position:relative}.time p:before{content:"";position:absolute;left:-26px;top:8px;width:13px;height:13px;border-radius:50%;background:var(--hot)}
+.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%}td,th{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+details{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:8px 14px;margin:8px 0}summary{cursor:pointer;font-weight:700}
+input[type=range]{width:100%}nav{display:flex;justify-content:space-between}a{color:var(--cold)}
+</style></head><body>
+<header id="tabs"></header>
+<main>
+
+<section id="home">
+<h1>Partial Differential Equations: the language of change</h1>
+<p class="eq">u<sub>t</sub> = k u<sub>xx</sub></p>
+<p>This one short line describes how heat spreads. <b>Tap or click the strip below</b> to add heat, then watch it flow.</p>
+<canvas id="hero" width="600" height="150" aria-label="Live heat flow. Tap to add heat."></canvas>
+<p>Blue is cold and red is hot. The curve is the temperature u(x, t).</p>
+<h3>Books and notes</h3>
+<p><b>Textbook:</b> Pinchover and Rubinstein, <i>An Introduction to Partial Differential Equations</i>. It is under copyright, so this link opens the publisher’s page.<br><a href="https://www.cambridge.org/9780521848862" target="_blank" rel="noopener">View the book at Cambridge University Press</a></p>
+<p><b>Free notes:</b> V. Grigoryan, Math 124A.<br><a href="https://www.math.ucsb.edu/~grigoryan/124A.pdf" target="_blank" rel="noopener">View or download the PDF</a></p>
+<h3>What you will learn</h3>
+<p>History, stories, the meaning of a PDE, surfaces and normals, curves and tangents, and how PDEs are formed.</p>
+</section>
+
+<section id="history">
+<h2>History: how PDEs were born</h2>
+<p>Scientists wanted to describe things that change in both space and time: a vibrating string, flowing water, spreading heat.</p>
+<div class="time">
+<p><b>1740s, d’Alembert.</b> Studied the vibrating string and solved the one-dimensional wave equation.</p>
+<p><b>1750s, Euler.</b> Wrote equations for the motion of fluids.</p>
+<p><b>1780s, Laplace.</b> Used u<sub>xx</sub> + u<sub>yy</sub> + u<sub>zz</sub> = 0 in the study of gravity.</p>
+<p><b>1807 to 1822, Fourier.</b> Developed the heat equation and solved it with sums of sines and cosines.</p>
+<p><b>1875, Kovalevskaya.</b> Proved a key theorem on when a PDE has a solution (Cauchy–Kovalevskaya theorem).</p>
+<p><b>1902, Hadamard.</b> Set out the idea of a well-posed problem: a solution exists, is unique and changes only slightly when the data change slightly.</p>
+<p><b>2000, Clay Institute.</b> Named a question on the Navier–Stokes equations as a million-dollar Millennium Prize Problem.</p>
+</div></section>
+
+<section id="story">
+<h2>Motivational stories and quotes</h2>
+<h3>Joseph Fourier: do not give up on a new idea</h3>
+<p>Fourier was an orphan by the age of ten. Later he claimed that very general functions can be built from simple waves. Great mathematicians, including Lagrange, doubted his reasoning. He kept working and published his book on heat in 1822. Today his method is used in sound, images and medical scans.</p>
+<blockquote>“Profound study of nature is the most fertile source of mathematical discoveries.”<cite>Joseph Fourier</cite></blockquote>
+<h3>Sofia Kovalevskaya: find another door</h3>
+<p>As a child, she saw calculus lecture notes used as wallpaper in her room. Universities were largely closed to women, so she studied privately with Weierstrass. She earned a doctorate in 1874 and became a professor in Stockholm.</p>
+<blockquote>“It is impossible to be a mathematician without being a poet in soul.”<cite>Sofia Kovalevskaya</cite></blockquote>
+<blockquote>“Mathematics compares the most diverse phenomena, and discovers the secret analogies which unite them.”<cite>Joseph Fourier</cite></blockquote>
+<p><b>Lesson for students:</b> ask questions, practise steadily, and treat a mistake as a clue.</p>
+</section>
+
+<section id="intro">
+<h2>Introduction to PDEs</h2>
+<p>An <b>ordinary</b> differential equation has one independent variable, such as time. A <b>partial</b> differential equation has two or more, such as position <i>x</i> and time <i>t</i>.</p>
+<p>Think of a metal rod. Its temperature depends on <i>where</i> you touch it and <i>when</i>. So we write u(x, t) and study two rates: u<sub>t</sub> (change in time) and u<sub>x</sub> (change along the rod).</p>
+<h3>Three famous equations, moving live</h3>
+<p><b>Wave:</b> u<sub>tt</sub> = c²u<sub>xx</sub>. A pulse splits and travels both ways.</p><canvas id="wave" width="600" height="120"></canvas>
+<p><b>Heat:</b> u<sub>t</sub> = k u<sub>xx</sub>. A sharp peak smooths out.</p><canvas id="heat" width="600" height="120"></canvas>
+<p><b>Laplace:</b> u<sub>xx</sub> + u<sub>yy</sub> = 0. A plate settles into a steady temperature, with a hot top edge and cold sides.</p><canvas id="lap" width="60" height="30"></canvas>
+<p><button id="play">Pause animations</button> <button id="reset">Restart</button></p>
+<h3>Where PDEs are used</h3>
+<p>Weather forecasting, aircraft design, earthquake waves, image sharpening, quantum mechanics and share-price models.</p>
+</section>
+
+<section id="definition">
+<h2>Definition of a PDE</h2>
+<p>A <b>partial differential equation</b> is an equation that connects an unknown function of two or more independent variables with its partial derivatives.</p>
+<p class="eq">F(x, y, u, u<sub>x</sub>, u<sub>y</sub>, u<sub>xx</sub>, u<sub>xy</sub>, u<sub>yy</sub>, …) = 0</p>
+<p>Here <i>x, y</i> are independent variables, <i>u</i> is the unknown function, and u<sub>x</sub> = ∂u/∂x.</p>
+<h3>Order and degree</h3>
+<p><b>Order</b> is the highest derivative present. <b>Degree</b> is the power of that highest derivative, after removing roots and fractions involving derivatives.</p>
+<p class="eq">(u<sub>xx</sub>)² + u<sub>y</sub> = 0 has order 2 and degree 2</p>
+<h3>Linear or nonlinear?</h3>
+<div class="wrap"><table><tr><th>Type</th><th>Meaning</th><th>Example</th></tr>
+<tr><td>Linear</td><td>u and its derivatives appear only to the first power, never multiplied together</td><td>u<sub>t</sub> = u<sub>xx</sub></td></tr>
+<tr><td>Semilinear</td><td>Highest derivatives are linear, with coefficients free of u; the rest is nonlinear</td><td>u<sub>xx</sub> + u<sub>yy</sub> = u³</td></tr>
+<tr><td>Quasilinear</td><td>Highest derivatives are linear, but coefficients may involve u or lower derivatives</td><td>u<sub>y</sub> + u u<sub>x</sub> = 0</td></tr>
+<tr><td>Fully nonlinear</td><td>Highest derivatives themselves are nonlinear</td><td>u<sub>x</sub>² + u<sub>y</sub>² = 1</td></tr></table></div>
+<p>The table names the narrowest type. Every semilinear equation is also quasilinear. A linear equation is <b>homogeneous</b> if every term contains u or its derivatives.</p>
+<h3>What is a solution?</h3>
+<p>A function that satisfies the equation. For example, u = x² − y² solves u<sub>xx</sub> + u<sub>yy</sub> = 0, because 2 + (−2) = 0.</p>
+</section>
+
+<section id="classification">
+<h2>Classification of second-order PDEs</h2>
+<p>For two variables, a linear second-order PDE is</p>
+<p class="eq">A u<sub>xx</sub> + B u<sub>xy</sub> + C u<sub>yy</sub> + D u<sub>x</sub> + E u<sub>y</sub> + F u = G</p>
+<p>Only A, B and C decide the type, through the <b>discriminant Δ = B² − 4AC</b>.</p>
+<div class="wrap"><table><tr><th>Δ</th><th>Type</th><th>Model</th><th>Behaviour</th></tr>
+<tr><td>&gt; 0</td><td>Hyperbolic</td><td>Wave</td><td>Signals travel at finite speed</td></tr>
+<tr><td>= 0</td><td>Parabolic</td><td>Heat</td><td>Sharp changes smooth out</td></tr>
+<tr><td>&lt; 0</td><td>Elliptic</td><td>Laplace</td><td>Steady balance</td></tr></table></div>
+<h3>Try it: move A, B and C</h3>
+<label>A = <output></output><input type="range" min="-3" max="3" value="1"></label>
+<label>B = <output></output><input type="range" min="-5" max="5" value="0"></label>
+<label>C = <output></output><input type="range" min="-3" max="3" value="1"></label>
+<p class="eq" id="res" aria-live="polite"></p>
+<canvas id="conic" width="600" height="360" aria-label="Curve A x squared plus B x y plus C y squared equals 1"></canvas>
+<p>The picture shows the curve Ax² + Bxy + Cy² = 1. An ellipse matches elliptic, a hyperbola matches hyperbolic, and parallel lines show the parabolic border case. An empty picture means no real points satisfy it.</p>
+<h3>Characteristic curves and canonical forms</h3>
+<p>Solve A(dy/dx)² − B(dy/dx) + C = 0, with A ≠ 0.</p>
+<details><summary>Hyperbolic: two real families</summary>New variables ξ, η give u<sub>ξη</sub> + … = 0.</details>
+<details><summary>Parabolic: one real family</summary>The form is u<sub>ηη</sub> + … = 0.</details>
+<details><summary>Elliptic: no real family</summary>Using the real and imaginary parts of the complex solution gives u<sub>αα</sub> + u<sub>ββ</sub> + … = 0.</details>
+<h3>Worked example: u<sub>xx</sub> + y u<sub>yy</sub> = 0</h3>
+<p>A = 1, B = 0, C = y, so Δ = −4y. The equation is elliptic for y &gt; 0, parabolic on y = 0 and hyperbolic for y &lt; 0. One equation can change type from region to region.</p>
+<p>In three or more variables, the signs of the eigenvalues of the coefficient matrix are used instead.</p>
+</section>
+
+<section id="surfaces">
+<h2>Surfaces and normals</h2>
+<p>A surface can be written as F(x, y, z) = 0 or z = f(x, y). A <b>normal</b> is a vector at right angles to the surface at a point.</p>
+<p class="eq">Normal n = ∇F = (F<sub>x</sub>, F<sub>y</sub>, F<sub>z</sub>)<br>For z = f(x, y): n = (p, q, −1), p = z<sub>x</sub>, q = z<sub>y</sub></p>
+<p><b>Tangent plane</b> at (x₀, y₀, z₀): F<sub>x</sub>(x − x₀) + F<sub>y</sub>(y − y₀) + F<sub>z</sub>(z − z₀) = 0.</p>
+<p>Move the point on this slice z = x² of a bowl. Blue is the tangent, red is the normal.</p>
+<input type="range" id="sx" min="-1.5" max="1.5" step="0.1" value="1" aria-label="Point x"><canvas id="surf" width="600" height="360"></canvas>
+<details open><summary>Example 1: sphere x² + y² + z² = 9 at (1, 2, 2)</summary><ol><li>F = x² + y² + z² − 9.</li><li>∇F = (2x, 2y, 2z) = (2, 4, 4).</li><li>Length = √36 = 6, so unit normal = (1/3, 2/3, 2/3).</li><li>Plane: 2(x−1) + 4(y−2) + 4(z−2) = 0, so <b>x + 2y + 2z = 9</b>.</li><li>Normal line: (x−1)/1 = (y−2)/2 = (z−2)/2.</li></ol></details>
+<details><summary>Example 2: paraboloid z = x² + y² at (1, 1, 2)</summary><ol><li>p = 2x = 2 and q = 2y = 2.</li><li>n = (2, 2, −1), with length 3.</li><li>Unit normal = (2/3, 2/3, −1/3).</li><li>Plane: 2(x−1) + 2(y−1) − (z−2) = 0, so <b>2x + 2y − z = 2</b>.</li></ol></details>
+<details><summary>Example 3: xyz = 6 at (1, 2, 3)</summary><ol><li>F = xyz − 6.</li><li>∇F = (yz, xz, xy) = (6, 3, 2).</li><li>Length = √(36+9+4) = 7, so unit normal = (6/7, 3/7, 2/7).</li><li>Plane: 6(x−1) + 3(y−2) + 2(z−3) = 0, so <b>6x + 3y + 2z = 18</b>.</li></ol></details>
+</section>
+<section id="curves">
+<h2>Curves and their tangents</h2>
+<p>A space curve is r(t) = (x(t), y(t), z(t)). Its <b>tangent</b> vector r′(t) = (dx/dt, dy/dt, dz/dt) shows the direction of motion.</p>
+<p class="eq">(x − x₀)/x′ = (y − y₀)/y′ = (z − z₀)/z′</p>
+<p>Slide to move along a helix. The red arrow is the tangent.</p>
+<input type="range" id="cx" min="0" max="12.5" step="0.1" value="2" aria-label="Parameter t"><canvas id="crv" width="600" height="360"></canvas>
+<details open><summary>Example 1: helix (cos t, sin t, t) at t = π/2</summary><ol><li>Point: (0, 1, π/2).</li><li>r′(t) = (−sin t, cos t, 1) = (−1, 0, 1).</li><li>Unit tangent: (−1, 0, 1)/√2.</li><li>Tangent line: <b>x = −s, y = 1, z = π/2 + s</b>.</li></ol></details>
+<details><summary>Example 2: twisted cubic (t, t², t³) at t = 1</summary><ol><li>Point: (1, 1, 1).</li><li>r′(t) = (1, 2t, 3t²) = (1, 2, 3).</li><li>Tangent line: <b>(x−1)/1 = (y−1)/2 = (z−1)/3</b>.</li><li>Normal plane: (x−1) + 2(y−1) + 3(z−1) = 0, so x + 2y + 3z = 6.</li></ol></details>
+<details><summary>Example 3: curve cut by x² + y² + z² = 14 and x + y + z = 6 at (1, 2, 3)</summary><ol><li>Check: 1 + 4 + 9 = 14 and 1 + 2 + 3 = 6.</li><li>Normal of sphere: (2, 4, 6). Normal of plane: (1, 1, 1).</li><li>The tangent is at right angles to both, so use (1, 2, 3) × (1, 1, 1) = (−1, 2, −1).</li><li>Tangent line: <b>(x−1)/(−1) = (y−2)/2 = (z−3)/(−1)</b>.</li></ol></details>
+<p><b>Link with PDEs:</b> a p + b q = c says (a, b, c) · (p, q, −1) = 0. So (a, b, c) is tangent to the solution surface. The curves that follow it are called characteristic curves.</p>
+</section>
+<section id="formation">
+<h2>Formation of PDEs</h2>
+<p>A PDE is formed by removing <b>arbitrary constants</b> or <b>arbitrary functions</b> from a relation. Here z depends on x and y, with p = z<sub>x</sub>, q = z<sub>y</sub>, r = z<sub>xx</sub>, s = z<sub>xy</sub>, t = z<sub>yy</sub>.</p>
+<h3>A common algorithm</h3>
+<ol class="time"><li><b>Identify</b> the variables, and count the constants or functions to remove.</li><li><b>Differentiate</b> partly with respect to x and to y. For φ(u, v) = 0, use the chain rule.</li><li><b>Compare.</b> If these equations are not enough, differentiate again to get r, s, t.</li><li><b>Eliminate</b> the constants or functions by substitution, division, subtraction or a determinant.</li><li><b>Write</b> the PDE and state its order and linearity.</li><li><b>Check</b> with one simple choice of constant or function.</li></ol>
+<p>This covers the standard textbook types below. Some harder relations need higher derivatives or give more than one PDE.</p>
+<details open><summary>Example 1: z = ax + by + ab (two constants)</summary><ol><li>p = a.</li><li>q = b.</li><li>Substitute: <b>z = px + qy + pq</b> (first order, nonlinear).</li></ol></details>
+<details><summary>Example 2: z = (x² + a)(y² + b)</summary><ol><li>p = 2x(y² + b), so y² + b = p/2x.</li><li>q = 2y(x² + a), so x² + a = q/2y.</li><li>Multiply: <b>pq = 4xyz</b>.</li></ol></details>
+<details><summary>Example 3: (x−a)² + (y−b)² + z² = R² (R fixed)</summary><ol><li>Differentiate in x: x − a = −zp.</li><li>Differentiate in y: y − b = −zq.</li><li>Substitute: <b>z²(p² + q² + 1) = R²</b>.</li></ol></details>
+<details><summary>Example 4: z = f(x² + y²)</summary><ol><li>p = 2x f′.</li><li>q = 2y f′.</li><li>Divide to remove f′: <b>yp − xq = 0</b>.</li></ol></details>
+<details><summary>Example 5: z = f(x + cy) + g(x − cy) (c fixed)</summary><ol><li>p = f′ + g′ and q = c(f′ − g′).</li><li>r = f″ + g″.</li><li>t = c²(f″ + g″).</li><li>Therefore <b>t = c² r</b>, the wave equation.</li></ol></details>
+<details><summary>Example 6: φ(x + y + z, x² + y² − z²) = 0</summary><ol><li>Let u = x + y + z and v = x² + y² − z².</li><li>In x: φ<sub>u</sub>(1 + p) + φ<sub>v</sub>(2x − 2zp) = 0.</li><li>In y: φ<sub>u</sub>(1 + q) + φ<sub>v</sub>(2y − 2zq) = 0.</li><li>Set the determinant to zero: (1+p)(y − zq) = (1+q)(x − zp).</li><li>Simplify: <b>(y+z)p − (x+z)q = x − y</b>.</li></ol></details>
+</section>
+<section id="quiz">
+<h2>Check yourself</h2><p>Each set has 8 questions from a larger bank.</p><p><button id="more">Show a different set</button></p><div id="q"></div><p id="score" aria-live="polite"></p>
+<h3>Read more</h3>
+<p>Y. Pinchover and J. Rubinstein, <i>An Introduction to Partial Differential Equations</i>, Cambridge, 2005.<br>W. A. Strauss, <i>Partial Differential Equations: An Introduction</i>.<br>V. Grigoryan, <a href="https://www.math.ucsb.edu/~grigoryan/124A.pdf">Math 124A lecture notes</a>.</p>
+</section>
+</main>
+<nav><button id="prev">Previous</button><span id="pos"></span><button id="next">Next</button></nav>
+<script>
+const $=s=>document.querySelector(s),ids=["home","history","story","intro","definition","surfaces","curves","formation","quiz"],names=["Start","History","Stories","Introduction","Definition","Surfaces","Curves","Formation","Quiz"];
+let cur=0;
+ids.forEach((id,i)=>{const b=document.createElement("button");b.textContent=names[i];b.onclick=()=>go(i);$("#tabs").append(b)});
+function show(){cur=Math.max(0,ids.indexOf(location.hash.slice(1)));ids.forEach((id,i)=>{$("#"+id).classList.toggle("on",i==cur);$("#tabs").children[i].setAttribute("aria-current",i==cur)});$("#pos").textContent=(cur+1)+" of "+ids.length;$("#prev").disabled=!cur;$("#next").disabled=cur==ids.length-1;scrollTo(0,0)}
+function go(i){location.hash=ids[i]}
+addEventListener("hashchange",show);$("#prev").onclick=()=>go(cur-1);$("#next").onclick=()=>go(cur+1);show();
+
+const col=v=>{v=Math.max(0,Math.min(1,v));return `hsl(${230-230*v},75%,52%)`},N=100;
+let u,h,t,L,run=!matchMedia("(prefers-reduced-motion: reduce)").matches;
+function init(){u=Array.from({length:N},(_,i)=>Math.exp(-((i-50)**2)/30));h=u.slice();t=0;L=Array.from({length:30},(_,j)=>Array.from({length:60},(_,i)=>j==0&&i>0&&i<59?1:0))}
+const step=a=>a.map((v,i)=>i&&i<N-1?v+.4*(a[i-1]-2*v+a[i+1]):0);
+function line(id,a){const c=$("#"+id),g=c.getContext("2d"),H=c.height;g.clearRect(0,0,600,H);a.forEach((v,i)=>{g.fillStyle=col(v);g.fillRect(i*6,H-14,7,14);g.fillRect(i*6,H-20-v*(H-30),6,4)})}
+function draw(){line("hero",u);line("heat",h);
+const f=x=>Math.exp(-((x-50)**2)/30);line("wave",u.map((_,i)=>i&&i<N-1?(f(i-t)+f(i+t))/2:0));
+const g=$("#lap").getContext("2d");L.forEach((r,j)=>r.forEach((v,i)=>{g.fillStyle=col(v);g.fillRect(i,j,1,1)}))}
+function tick(){if(run){u=step(u);h=step(h);t+=.3;if(t>65)t=0;for(let k=0;k<3;k++)for(let j=1;j<29;j++)for(let i=1;i<59;i++)L[j][i]=(L[j-1][i]+L[j+1][i]+L[j][i-1]+L[j][i+1])/4;draw()}requestAnimationFrame(tick)}
+const label=()=>$("#play").textContent=run?"Pause animations":"Play animations";
+$("#play").onclick=()=>{run=!run;label()};$("#reset").onclick=()=>{init();draw()};
+$("#hero").onclick=e=>{const r=e.target.getBoundingClientRect(),p=(e.clientX-r.left)/r.width*N;u=u.map((v,i)=>Math.min(1,v+Math.exp(-((i-p)**2)/12)));draw()};
+init();draw();label();tick();
+
+const s=[...document.querySelectorAll("input[type=range]")];
+function conic(){const[A,B,C]=s.map(x=>+x.value);s.forEach(x=>x.previousElementSibling.value=x.value);
+const D=B*B-4*A*C;$("#res").textContent=!A&&!B&&!C?"No second-order terms":`Δ = ${D}: ${D>0?"Hyperbolic":D<0?"Elliptic":"Parabolic"}`;
+const g=$("#conic").getContext("2d");g.clearRect(0,0,600,360);g.fillStyle="#8894b0";g.fillRect(0,180,600,1);g.fillRect(300,0,1,360);
+g.fillStyle=D>0?"#d5493a":D<0?"#2f6be0":"#9b51c9";
+for(let a=0;a<6.284;a+=.0015){const c=Math.cos(a),n=Math.sin(a),q=A*c*c+B*c*n+C*n*n;if(q>1e-4){const r=90/Math.sqrt(q);g.fillRect(300+r*c,180-r*n,3,3)}}}
+s.forEach(x=>x.oninput=conic);conic();
+
+const bank=`Order of u_t + u u_x + u_xxx = 0?|3|1|2
+Degree of (u_xx)^2 + u_y = 0?|2|1|4
+Order of (u_x)^3 + u_y = 0?|1|3|2
+A PDE needs at least how many independent variables?|2|1|3
+u_t + u u_x = 0 is|Quasilinear|Linear|Fully nonlinear
+u_x^2 + u_y^2 = 1 is|Fully nonlinear|Linear|Quasilinear
+u_t = u_xx is|Linear|Quasilinear only|Fully nonlinear
+Who is linked with the heat equation?|Fourier|Galois|Boole
+Who solved the 1D wave equation in the 1740s?|d'Alembert|Hadamard|Kovalevskaya
+Well-posedness was set out by|Hadamard|Euler|Fourier
+A normal to F(x,y,z) = 0 is|grad F|curl F|F itself
+A normal to z = f(x,y) is|(p, q, -1)|(p, q, 1)|(x, y, z)
+Normal to x^2+y^2+z^2 = 9 at (0,0,3) points along|z-axis|x-axis|y-axis
+Tangent plane to z = x^2+y^2 at (0,0,0)|z = 0|x = 0|x + y = 0
+Tangent vector of r(t) is|r'(t)|r(t)|the integral of r(t)
+Tangent of (t, t^2, t^3) at t = 0|(1,0,0)|(0,1,0)|(1,2,3)
+Tangent to the curve of two surfaces is along|n1 x n2|n1 + n2|n1 . n2
+In a p + b q = c, the vector tangent to the solution surface is|(a, b, c)|(p, q, c)|(a, b, -1)
+Eliminating a, b from z = ax + by gives|z = px + qy|p = q|z = pq
+Eliminating a, b from z = (x+a)(y+b) gives|z = pq|z = p + q|z = px + qy
+Eliminating f from z = f(x + y) gives|p - q = 0|p + q = 0|pq = 1
+Eliminating f from z = f(x^2 + y^2) gives|yp - xq = 0|xp - yq = 0|p = q
+z = f(x+t) + g(x-t) satisfies|z_tt = z_xx|z_t = z_xx|z_tt + z_xx = 0
+Eliminating a, b from z = ax + by + a^2 + b^2 gives|z = px + qy + p^2 + q^2|z = p + q|z = 2px + 2qy`.split("\n").map(l=>l.split("|"));
+const mix=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
+let pool=[];
+function nextSet(){if(pool.length<8)pool=mix(bank);let right=0;const seen={};$("#q").textContent="";$("#score").textContent="";
+pool.splice(0,8).forEach(([q,a,...w],i)=>{const d=document.createElement("div"),p=document.createElement("p"),m=document.createElement("p");p.textContent=(i+1)+". "+q;d.append(p);
+mix([a,...w]).forEach(x=>{const b=document.createElement("button");b.textContent=x;b.style.cssText="margin:0 6px 6px 0;white-space:normal";b.onclick=()=>{m.textContent=x==a?"Correct.":"Not correct. Try again.";if(!(i in seen)){seen[i]=1;if(x==a)right++}$("#score").textContent="Correct on first try: "+right+" of 8"};d.append(b)});d.append(m);$("#q").append(d)})}
+$("#more").onclick=nextSet;nextSet();
+
+function arrow(g,x,y,X,Y,c){g.strokeStyle=c;g.lineWidth=4;g.beginPath();g.moveTo(x,y);g.lineTo(X,Y);const a=Math.atan2(Y-y,X-x);for(const k of[-.5,.5]){g.moveTo(X,Y);g.lineTo(X-12*Math.cos(a+k),Y-12*Math.sin(a+k))}g.stroke()}
+function surf(){const g=$("#surf").getContext("2d"),a=+$("#sx").value,P=(x,y)=>[300+x*100,310-y*100];g.clearRect(0,0,600,360);g.strokeStyle="#8894b0";g.lineWidth=3;g.beginPath();for(let x=-1.8;x<=1.8;x+=.05)g.lineTo(...P(x,x*x));g.stroke();
+const k=Math.hypot(1,2*a),o=P(a,a*a);arrow(g,...P(a-.7/k,a*a-1.4*a/k),...P(a+.7/k,a*a+1.4*a/k),"#2f6be0");arrow(g,...o,...P(a-1.4*a/k,a*a+.7/k),"#d5493a")}
+function crv(){const g=$("#crv").getContext("2d"),a=+$("#cx").value,P=t=>[300+150*Math.cos(t),310-20*t+40*Math.sin(t)];g.clearRect(0,0,600,360);g.strokeStyle="#8894b0";g.lineWidth=3;g.beginPath();for(let t=0;t<=12.6;t+=.05)g.lineTo(...P(t));g.stroke();
+const[x,y]=P(a),dx=-150*Math.sin(a),dy=-20+40*Math.cos(a),k=80/Math.hypot(dx,dy);arrow(g,x,y,x+dx*k,y+dy*k,"#d5493a")}
+$("#sx").oninput=surf;$("#cx").oninput=crv;surf();crv();
+</script></body></html>
